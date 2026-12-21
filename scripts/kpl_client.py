@@ -1133,8 +1133,10 @@ APIS: Dict[str, Dict[str, Any]] = {
         "host": "hq", "a": "MarketStockZDNum", "c": "HomeDingPan",
         "apiv": "w50", "auth": False, "legacy_ver": False,
         "fixed_apiv": "w50", "fixed_version": "6.5.30.0", "fixed_phone_os": "2",
-        # 实测：info={SJZT,SJDT}（12-18 实测 '86'/'10'）。SJZT=实际涨停、SJDT=实际跌停。
-        #   服务端忽略日期，只回最近交易日快照、不可回溯；与 mood_limits 互为核对源。
+        # 实测：info={SJZT,SJDT}（12-21 当日实时 '86'/'10'）。SJZT=实际涨停、SJDT=实际跌停。
+        #   服务端忽略日期，只回调用当天实时快照、不可回溯（12-21 传 Date=12-18 仍返当日 86/10，
+        #   用户 12-21 核对当天涨停=86 印证）；勿与历史日 zhangfu_detail 的 SJZT 跨日对比。
+        #   与 mood_limits 互为核对源。
         "required": [], "optional": [],
         "result": ["info"],
     },
@@ -1453,8 +1455,8 @@ FIELD_TABLE = [
     ("etf_ranking", "info", "ETF行(21列)", "", "✅ [0]代码[1]名称[2]价[3]涨幅%，其余列待坐实"),
     ("etf_ranking", "Count", "ETF总数", "只", "✅ 分页用；实测 info 30 行/页"),
     ("etf_ranking", "Date", "数据日期", "", "✅ 当日实时或指定历史日"),
-    ("limit_num", "info.SJZT", "实际涨停家数(去ST)", "家", "✅ 12-18 实测 '86'；服务端忽略日期、仅当日"),
-    ("limit_num", "info.SJDT", "实际跌停家数(去ST)", "家", "✅ 12-18 实测 '10'"),
+    ("limit_num", "info.SJZT", "实际涨停家数(去ST)", "家", "✅ 12-21 当日实时 '86'；服务端忽略日期、仅当日"),
+    ("limit_num", "info.SJDT", "实际跌停家数(去ST)", "家", "✅ 12-21 当日实时 '10'"),
 ]
 
 # CSV 列名 → 中文全名（按接口分组，避免「强度」在两个接口里含义不同）
