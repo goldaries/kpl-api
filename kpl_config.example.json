@@ -1,0 +1,28 @@
+{
+  "_comment": "开盘啦接口凭据模板。用 `python scripts/kpl_fetch.py init --legacy <kplapi.py>` 自动生成真实配置；本文件只放占位符，不要填真实 Token。",
+  "device_id": "REPLACE_WITH_YOUR_DEVICE_ID",
+  "token": "REPLACE_WITH_YOUR_TOKEN",
+  "user_id": "REPLACE_WITH_YOUR_USER_ID",
+  "version": "5.23.0.1",
+  "version_legacy": "5.19.0.0",
+  "phone_os_new": "2",
+  "phone_os_new_legacy": "1",
+  "apiv": "w44",
+  "apiv_legacy": "w40",
+  "user_agent": "Dalvik/2.1.0 (Linux; U; Android 9; V1938CT Build/PQ3A.190605.10231804)",
+  "hosts": {
+    "hq": "https://apphwhq.kaipanla.com/w1/api/index.php",
+    "lhb": "https://applhb.kaipanla.com/w1/api/index.php",
+    "l2": "https://apphwshhq.kaipanla.com/w1/api/index.php",
+    "his": "https://apphis.kaipanla.com/w1/api/index.php"
+  },
+  "node_url": "https://getsockip.kaipanla.com/getIPList",
+  "_domain_note": "2026-12-05 起主域统一 kaipanla.com；要回退旧域 longhuvip.com，设 legacy_domain: true（或 KPL_LEGACY_DOMAIN=1 / CLI --legacy-domain）。老配置里残留的 longhuvip.com 会被 load_config() 自动归一化。",
+  "timeout": 15,
+  "retry": 2,
+  "sleep": 0.6,
+  "_version_baseline": "以下仅为 2026-08-04 观测元数据，不改变 w40/w44 请求行为",
+  "observed_client_version": "6.2.30.2",
+  "observed_api_version": "w47",
+  "observed_at": "2026-08-04"
+}

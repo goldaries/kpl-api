@@ -1,0 +1,34 @@
+# 凭据（含真实 Token/DeviceID，绝不提交）
+kpl_config.json
+*_config.json
+!kpl_config.example.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 运行时数据 / 缓存（个人复盘数据，不入库）
+_cache/
+data/
+out/
+*.csv
+*.xlsx
+*.jsonl
+!kpl_config.example.json
+
+# 归档 / 日志
+*.log
+loss_archive/
+mood_archive/
+tag_archive/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
